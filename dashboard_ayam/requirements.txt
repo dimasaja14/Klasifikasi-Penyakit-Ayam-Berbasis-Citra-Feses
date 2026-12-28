@@ -1,0 +1,11 @@
+# Dashboard + notebook hasil (di VS Code, CPU saja). Pelatihan dilakukan di Google Colab, bukan di sini.
+streamlit>=1.50
+torch>=2.2
+torchvision>=0.17
+numpy
+pandas
+pillow
+matplotlib
+scikit-learn
+plotly
+ipykernel

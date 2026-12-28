@@ -1,0 +1,266 @@
+{
+  "models": {
+    "mobilenetv2": {
+      "accuracy": 0.9691780821917808,
+      "macro_f1": 0.9706186361053109,
+      "weighted_f1": 0.9692503077180643,
+      "balanced_acc": 0.9684632907415166,
+      "per_class": {
+        "coccidiosis": {
+          "precision": 0.9829545454545454,
+          "recall": 0.9829545454545454,
+          "f1": 0.9829545454545454,
+          "support": 352
+        },
+        "healthy": {
+          "precision": 0.9385026737967914,
+          "recall": 0.975,
+          "f1": 0.9564032697547684,
+          "support": 360
+        },
+        "ncd": {
+          "precision": 0.9878048780487805,
+          "recall": 0.9642857142857143,
+          "f1": 0.9759036144578314,
+          "support": 84
+        },
+        "salmonella": {
+          "precision": 0.9833333333333333,
+          "recall": 0.9516129032258065,
+          "f1": 0.9672131147540983,
+          "support": 372
+        }
+      },
+      "confusion_matrix": [
+        [
+          346,
+          5,
+          0,
+          1
+        ],
+        [
+          4,
+          351,
+          1,
+          4
+        ],
+        [
+          0,
+          2,
+          81,
+          1
+        ],
+        [
+          2,
+          16,
+          0,
+          354
+        ]
+      ],
+      "label": "MobileNetV2",
+      "strategy": "class_weight",
+      "best_epoch": 7,
+      "train_seconds": 434.6,
+      "params_m": 2.229,
+      "size_mb": 8.92,
+      "ms_per_image_cpu": 33.1
+    },
+    "efficientnetb0": {
+      "accuracy": 0.9691780821917808,
+      "macro_f1": 0.9705875258808621,
+      "weighted_f1": 0.9692140283099325,
+      "balanced_acc": 0.9707384181678538,
+      "per_class": {
+        "coccidiosis": {
+          "precision": 0.9719887955182073,
+          "recall": 0.9857954545454546,
+          "f1": 0.9788434414668548,
+          "support": 352
+        },
+        "healthy": {
+          "precision": 0.9456521739130435,
+          "recall": 0.9666666666666667,
+          "f1": 0.9560439560439561,
+          "support": 360
+        },
+        "ncd": {
+          "precision": 0.9761904761904762,
+          "recall": 0.9761904761904762,
+          "f1": 0.9761904761904762,
+          "support": 84
+        },
+        "salmonella": {
+          "precision": 0.9888579387186629,
+          "recall": 0.9543010752688172,
+          "f1": 0.9712722298221614,
+          "support": 372
+        }
+      },
+      "confusion_matrix": [
+        [
+          347,
+          5,
+          0,
+          0
+        ],
+        [
+          7,
+          348,
+          1,
+          4
+        ],
+        [
+          1,
+          1,
+          82,
+          0
+        ],
+        [
+          2,
+          14,
+          1,
+          355
+        ]
+      ],
+      "label": "EfficientNetB0",
+      "strategy": "class_weight",
+      "best_epoch": 5,
+      "train_seconds": 346.2,
+      "params_m": 4.013,
+      "size_mb": 16.05,
+      "ms_per_image_cpu": 47.5
+    }
+  },
+  "ablasi": {
+    "mobilenetv2_tanpa_bobot": {
+      "accuracy": 0.9648972602739726,
+      "macro_f1": 0.9671275219966318,
+      "weighted_f1": 0.9650098373706072,
+      "balanced_acc": 0.9627673625657497,
+      "per_class": {
+        "coccidiosis": {
+          "precision": 0.9772727272727273,
+          "recall": 0.9772727272727273,
+          "f1": 0.9772727272727273,
+          "support": 352
+        },
+        "healthy": {
+          "precision": 0.926509186351706,
+          "recall": 0.9805555555555555,
+          "f1": 0.9527665317139001,
+          "support": 360
+        },
+        "ncd": {
+          "precision": 1.0,
+          "recall": 0.9523809523809523,
+          "f1": 0.975609756097561,
+          "support": 84
+        },
+        "salmonella": {
+          "precision": 0.9859154929577465,
+          "recall": 0.9408602150537635,
+          "f1": 0.9628610729023384,
+          "support": 372
+        }
+      },
+      "confusion_matrix": [
+        [
+          344,
+          7,
+          0,
+          1
+        ],
+        [
+          3,
+          353,
+          0,
+          4
+        ],
+        [
+          1,
+          3,
+          80,
+          0
+        ],
+        [
+          4,
+          18,
+          0,
+          350
+        ]
+      ],
+      "label": "MobileNetV2",
+      "strategy": "tanpa_bobot",
+      "best_epoch": 9,
+      "train_seconds": 401.1,
+      "params_m": 2.229,
+      "size_mb": 8.92,
+      "ms_per_image_cpu": 22.5
+    },
+    "efficientnetb0_tanpa_bobot": {
+      "accuracy": 0.9691780821917808,
+      "macro_f1": 0.9705145448140022,
+      "weighted_f1": 0.9691743728885241,
+      "balanced_acc": 0.9706106281711121,
+      "per_class": {
+        "coccidiosis": {
+          "precision": 0.969187675070028,
+          "recall": 0.9829545454545454,
+          "f1": 0.9760225669957687,
+          "support": 352
+        },
+        "healthy": {
+          "precision": 0.9555555555555556,
+          "recall": 0.9555555555555556,
+          "f1": 0.9555555555555556,
+          "support": 360
+        },
+        "ncd": {
+          "precision": 0.9761904761904762,
+          "recall": 0.9761904761904762,
+          "f1": 0.9761904761904762,
+          "support": 84
+        },
+        "salmonella": {
+          "precision": 0.9809264305177112,
+          "recall": 0.967741935483871,
+          "f1": 0.9742895805142084,
+          "support": 372
+        }
+      },
+      "confusion_matrix": [
+        [
+          346,
+          5,
+          1,
+          0
+        ],
+        [
+          8,
+          344,
+          1,
+          7
+        ],
+        [
+          1,
+          1,
+          82,
+          0
+        ],
+        [
+          2,
+          10,
+          0,
+          360
+        ]
+      ],
+      "label": "EfficientNetB0",
+      "strategy": "tanpa_bobot",
+      "best_epoch": 5,
+      "train_seconds": 341.4,
+      "params_m": 4.013,
+      "size_mb": 16.05,
+      "ms_per_image_cpu": 45.0
+    }
+  }
+}

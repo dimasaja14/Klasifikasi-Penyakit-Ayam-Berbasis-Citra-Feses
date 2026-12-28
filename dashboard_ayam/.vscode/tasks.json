@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "1. Buat lingkungan (.venv)",
+      "type": "shell",
+      "command": "py -m venv .venv",
+      "problemMatcher": []
+    },
+    {
+      "label": "2. Pasang pustaka",
+      "type": "shell",
+      "command": ".venv\\Scripts\\python.exe -m pip install -r requirements.txt",
+      "problemMatcher": []
+    },
+    {
+      "label": "3. Cek dataset di folder data",
+      "type": "shell",
+      "command": ".venv\\Scripts\\python.exe scripts\\cek_dataset.py data",
+      "problemMatcher": []
+    },
+    {
+      "label": "4. Jalankan dashboard (Streamlit)",
+      "type": "shell",
+      "command": ".venv\\Scripts\\python.exe -m streamlit run app.py",
+      "problemMatcher": []
+    }
+  ]
+}
