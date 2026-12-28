@@ -74,6 +74,36 @@ Notebook hasil: buka `notebooks/Hasil_VSCode_Ayam.ipynb`, *Select Kernel → .ve
 | 🔥 Grad-CAM | satu foto (unggah atau dari dataset) atau galeri banyak foto per kelas, bisa memilih kelas yang dijelaskan |
 | 📈 Evaluasi | metrik, per kelas, matriks konfusi, kurva latih, efek class weight, ukuran dan kecepatan, cara membaca |
 
+## Hasil evaluasi
+
+Evaluasi pada data uji terstratifikasi berisi **1.168 foto** (seed 42). Data dibersihkan dari duplikat persis sebelum dibagi. Nilai berikut berasal dari `models/metrics.json`:
+
+| Model | Akurasi | Macro-F1 | Balanced accuracy | Waktu CPU/foto | Ukuran bobot |
+|---|---:|---:|---:|---:|---:|
+| MobileNetV2 | 96,92% | 97,06% | 96,85% | 33,1 ms | 8,92 MB |
+| EfficientNetB0 | 96,92% | 97,06% | 97,07% | 47,5 ms | 16,05 MB |
+
+Kedua model memberi akurasi dan Macro-F1 yang hampir sama. EfficientNetB0 memperoleh balanced accuracy sedikit lebih tinggi pada split ini, sedangkan MobileNetV2 lebih kecil dan lebih cepat pada pengukuran CPU tersebut. Perbedaan dari satu split tidak cukup untuk menyimpulkan satu model selalu lebih baik.
+
+| Kelas pada data uji | Jumlah foto |
+|---|---:|
+| Coccidiosis | 352 |
+| Sehat | 360 |
+| Newcastle (NCD) | 84 |
+| Salmonella | 372 |
+
+Hasil ini menggambarkan dataset dan split yang digunakan, bukan jaminan akurasi pada foto atau kondisi peternakan lain. Dashboard adalah alat belajar/penelitian, bukan alat diagnosis dokter hewan.
+
+## Deploy ke Streamlit Community Cloud
+
+Repository ini sudah menyertakan bobot model `models/mobilenetv2.pth` dan `models/efficientnetb0.pth` melalui Git LFS. Untuk membuat aplikasi:
+
+1. Hubungkan repository GitHub ini ke Streamlit Community Cloud.
+2. Pilih branch `main`.
+3. Isi **Main file path** dengan `dashboard_ayam/app.py`, lalu deploy.
+
+Dataset tidak disertakan di repository. Prediksi tetap dapat dilakukan dengan mengunggah foto; fitur galeri dataset memerlukan dataset yang disediakan terpisah.
+
 ## Yang dilakukan notebook Colab
 
 - Membaca dataset (struktur folder apa pun yang berbentuk `.../NAMA_KELAS/foto.jpg`), membuang **duplikat persis** (MD5), melaporkan jumlah per kelas dan rasio ketidakseimbangan.
@@ -85,7 +115,7 @@ Notebook hasil: buka `notebooks/Hasil_VSCode_Ayam.ipynb`, *Select Kernel → .ve
 
 | Gejala | Penyebab / solusi |
 |---|---|
-| "Hasil latih belum tersedia" | `models/` belum berisi hasil Colab. Ekstrak `hasil_ayam.zip` ke folder proyek lalu muat ulang. |
+| "Hasil latih belum tersedia" | Pastikan `models/mobilenetv2.pth` dan `models/efficientnetb0.pth` tersedia. Untuk lokal, ekstrak `hasil_ayam.zip` ke folder proyek. |
 | "Foto dataset tidak ditemukan" | Foto belum di `data/`. Isi kolom *Folder dataset* di sidebar, klik *Pindai ulang folder*. |
 | Banner merah "hanya hasil uji alur (FAST_TEST)" | Colab dijalankan dengan `FAST_TEST = True`. Ubah ke `False`, latih ulang. |
 | `ModuleNotFoundError: ayam` | Jalankan dari folder proyek (`dashboard_ayam`), bukan dari folder lain. |
@@ -96,7 +126,6 @@ Notebook hasil: buka `notebooks/Hasil_VSCode_Ayam.ipynb`, *Select Kernel → .ve
 
 ## Catatan jujur
 
-- Kode dan dashboard diuji di sandbox dengan **foto tiruan** dan model hasil mode uji alur (`FAST_TEST`). Angka kinerja asli hanya muncul dari pelatihan Colab kamu.
 - Pembagian acak dapat menaruh foto yang sangat mirip (kotoran yang sama) di latih dan uji, sehingga angka bisa optimis. Hanya duplikat persis yang dibuang. Tulis sebagai keterbatasan.
 - Satu seed dan satu pembagian data: selisih kecil antar model bukan bukti satu model lebih baik.
 - Ini alat belajar/penelitian, bukan alat diagnosis dokter hewan.
